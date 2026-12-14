@@ -50,6 +50,35 @@ Chaos Mesh injected known faults and the agents were scored out of 100 on detect
 
 Full results: [Chaos game day 1 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-1.md).
 
+## How autonomy is governed
+
+Agents can read almost everything and change almost nothing. Reads need no approval; every write path has its own guard.
+
+```mermaid
+flowchart TB
+    subgraph READ["Read path: no approval needed"]
+        direction LR
+        K8S[("k3s cluster")] --> KMCP["kubernetes-mcp-server<br/>copy of 'view': no Secrets, exec or RBAC"]
+        GRAF[("Grafana Cloud")] --> GMCP["mcp-grafana<br/>Viewer, writes disabled"]
+        KMCP --> CREWS["CrewAI SRE crews<br/>read tools only"]
+        GMCP --> CREWS
+        CREWS -->|diagnosis| HERMES["Hermes"]
+    end
+
+    subgraph WRITE["Write paths: each one guarded"]
+        REM["lab-remediate<br/>allow-listed, reversible actions<br/>rate limits + circuit breaker<br/>fails closed and pages a human"]
+        ACT["lab-actions<br/>human 'Allow once' in Slack"]
+        PR["Pull request to homelab-gitops<br/>CI checks + review"]
+    end
+
+    HERMES -->|"delete pod, restart, sync app"| REM
+    HERMES -->|"other one-off actions"| ACT
+    HERMES -->|"desired-state change"| PR
+    REM --> K8S
+    ACT --> K8S
+    PR -->|"Argo CD sync"| K8S
+```
+
 ## Design principles
 
 - **Agents read freely, write carefully.** Agents get read-only access through MCP sidecars. Every change goes through an approval-gated pull request, and auto-remediation sits behind a circuit breaker.
