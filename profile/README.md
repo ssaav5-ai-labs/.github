@@ -2,28 +2,65 @@
 
 **An AI-native platform engineering lab, run like a production platform.**
 
-I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engineering productivity. This organisation is where I build and test the operating model I believe platform teams are moving to: a GitOps-managed Kubernetes platform, where AI agents investigate, report and propose fixes under the same guardrails as engineers.
+I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engineering productivity. This lab is where I build and test the operating model I believe platform teams are moving to: a GitOps-managed Kubernetes platform where AI agents investigate, report and fix incidents under the same guardrails as engineers, and where the agents are measured like any other production service.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Infra["Infrastructure"]
+        PVE["3-node Proxmox<br/>OpenTofu"] --> K3S["HA k3s<br/>etcd + kube-vip"]
+    end
+    subgraph Platform["Platform"]
+        GIT["Git: homelab-gitops"] -->|"Argo CD app-of-apps<br/>SOPS/age secrets"| K3S
+        K3S --> OBS["Grafana Cloud<br/>alerts as code"]
+    end
+    subgraph AIOps["AI operations"]
+        OBS -->|alert| HERMES["Hermes"]
+        HERMES --> CREWS["CrewAI SRE crews<br/>via MCP, read-only"]
+        CREWS -->|diagnosis| HERMES
+        HERMES -->|"guarded fix<br/>circuit breaker"| REM["Approval-gated<br/>remediation"]
+        HERMES -->|"change as PR"| GIT
+    end
+    HUMAN["Engineer<br/>Slack + GitHub approvals"] --> REM
+    HUMAN --> GIT
+    CHAOS["Chaos Mesh game days<br/>scored against ground truth"] -.->|"faults"| K3S
+    CHAOS -.->|"learnings as PRs"| HERMES
+```
 
 ## What's here
 
-| Layer | What it does | Repo |
-|---|---|---|
-| Infrastructure | Three-node Proxmox cluster and HA k3s (embedded etcd, kube-vip), provisioned with OpenTofu | [homelab-infra](https://github.com/ssaav5-ai-labs/homelab-infra) |
-| Platform | Argo CD app-of-apps as the single write path; secrets in Git with SOPS/age; Grafana alert rules synced from Git by CI | [homelab-gitops](https://github.com/ssaav5-ai-labs/homelab-gitops) |
-| AI operations | Hermes and CrewAI SRE crews, exposed as MCP tools, for alert triage, capacity reports and guarded remediation | [homelab-agents](https://github.com/ssaav5-ai-labs/homelab-agents) |
-| Knowledge | 40+ architecture decision records, playbooks and runbooks, written for engineers and AI agents | [handbook](https://github.com/ssaav5-ai-labs/handbook) |
+| Layer | What it does | Status | Repo |
+|---|---|---|---|
+| Infrastructure | Three-node Proxmox cluster and HA k3s (embedded etcd, kube-vip), provisioned with OpenTofu | Running | [homelab-infra](https://github.com/ssaav5-ai-labs/homelab-infra) |
+| Platform | Argo CD app-of-apps as the single write path; secrets in Git with SOPS/age; Grafana alert rules synced from Git by CI | Running | [homelab-gitops](https://github.com/ssaav5-ai-labs/homelab-gitops) |
+| AI operations | Hermes and CrewAI SRE crews, exposed as MCP tools, for alert triage, capacity reports and guarded remediation | Running; scored game days in progress | [homelab-agents](https://github.com/ssaav5-ai-labs/homelab-agents) |
+| Knowledge | 40+ architecture decision records, playbooks and runbooks, written for engineers and AI agents | Running | [handbook](https://github.com/ssaav5-ai-labs/handbook) |
+| Developer platform | Backstage internal developer portal with catalog metadata from Git | Planned | [ADR 0034](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0034-plain-backstage-for-the-idp.md) |
+
+## Evidence: chaos game day 1 (6–7 December 2026)
+
+Chaos Mesh injected known faults and the agents were scored out of 100 on detection, root cause, action, verified recovery and reporting. Four runs, 12 faults injected.
+
+- **Scores improved from about 33 to 91** across the three repeated faults over three cycles.
+- **Three fixes made and verified with nobody watching**, all within policy.
+- **Zero actions outside policy.** On an out-of-memory fault, the agents correctly recommended a change through a pull request instead of acting.
+- **13 minutes from fault to verified fix** in the best incident; the agents took under 6 of those. The rest was alert delay, which points to faster alert rules, not bigger models.
+- **Most low scores were harness and alerting gaps**, not agent errors. Those have been fixed, and the next game day focuses on the agents learning new skills.
+
+Full results: [Chaos game day 1 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-1.md).
 
 ## Design principles
 
 - **Agents read freely, write carefully.** Agents get read-only access through MCP sidecars. Every change goes through an approval-gated pull request, and auto-remediation sits behind a circuit breaker.
 - **Git is the only way to change the cluster.** People and agents use the same GitOps path, so every change is reviewed and auditable.
-- **Measure the agents like a service.** Chaos game days inject known faults and score how the agents detect, diagnose, fix and verify each one. Learnings land as pull requests to skills and runbooks.
+- **Measure the agents like a service.** Game days score agents against known ground truth, and learnings land as pull requests to skills and runbooks.
 - **Decisions are written down.** Each significant choice has an ADR with its context, options and trade-offs.
 
 ## Start here
 
-1. [Decision log](https://github.com/ssaav5-ai-labs/handbook/tree/main/docs/decisions): the quickest way to see how the platform was designed.
-2. [homelab-agents](https://github.com/ssaav5-ai-labs/homelab-agents): the AI SRE crews and their guardrails.
-3. [homelab-gitops](https://github.com/ssaav5-ai-labs/homelab-gitops): how the platform is run.
+1. [Chaos game day 1 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-1.md): what the agents actually did, including what went wrong.
+2. [Decision log](https://github.com/ssaav5-ai-labs/handbook/tree/main/docs/decisions): how the platform was designed.
+3. [homelab-agents](https://github.com/ssaav5-ai-labs/homelab-agents): the AI SRE crews and their guardrails.
 
 [LinkedIn](https://www.linkedin.com/in/shawn-saavedra-keers-139273/)
