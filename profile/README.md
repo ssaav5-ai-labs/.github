@@ -1,6 +1,6 @@
 # ssaav5-ai-labs
 
-**An AI-run homelab where agents operate Kubernetes behind human approval gates, run like a production platform.**
+**An AI-native platform engineering lab, production-inspired: AI agents operate Kubernetes behind human approval gates, measured like a service.**
 
 I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engineering productivity. This organisation is where I build and test the operating model I believe platform teams are moving to: a GitOps-managed Kubernetes platform, where AI agents investigate, report and fix under the same guardrails as engineers, and every decision is written down.
 
@@ -18,36 +18,11 @@ I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engin
 | **13 minutes from fault to verified fix, under 6 of them agent time.** The rest is alerting delay, which is the next thing to tune. | [How an incident runs](https://github.com/ssaav5-ai-labs/homelab-agents#how-an-incident-runs) |
 | **40+ architecture decisions and 14 playbooks**, each with context, options and trade-offs, written so an AI agent can rebuild the lab from them. | [Decision log](https://github.com/ssaav5-ai-labs/handbook/tree/main/docs/decisions) |
 
+> **About these numbers:** results come from a small, controlled, production-inspired Kubernetes lab. The evaluation deliberately includes failed runs, harness limitations and safety-gate failures. They are not production reliability metrics.
+
 ## How the layers fit
 
-```mermaid
-flowchart TB
-    HB["<b>handbook</b><br/>40+ ADRs · 14 playbooks · runbooks<br/>written for engineers and AI agents"]
-
-    subgraph AI["AI operations · homelab-agents"]
-        direction LR
-        H["Hermes<br/>triages alerts in Slack"] --> C["CrewAI SRE crews<br/>read-only MCP tools"]
-        H --> R["lab-remediate<br/>allow-listed fixes,<br/>rate limits + breaker"]
-        X["Chaos runner<br/>scores every incident"]
-    end
-
-    subgraph PL["Platform · homelab-gitops"]
-        direction LR
-        A["Argo CD app-of-apps<br/>SOPS-encrypted secrets"]
-        G["LLM gateway<br/>fast · code · reason"]
-        M["Grafana Cloud<br/>alert rules as code"]
-    end
-
-    subgraph IN["Infrastructure · homelab-infra"]
-        direction LR
-        K["k3s HA<br/>3 etcd servers + kube-vip"]
-        P["Proxmox<br/>3 nodes, OpenTofu"]
-    end
-
-    HB -. "decisions and playbooks" .-> AI
-    AI -->|"pull requests"| PL
-    PL -->|"Argo CD sync"| IN
-```
+![Layer diagram: AI operations (Hermes, SRE crews, lab-remediate, chaos runner) changes the platform only through pull requests; the platform (Argo CD, SOPS, LLM gateway, Grafana Cloud) syncs to the infrastructure (k3s HA, Proxmox, OpenTofu, devbox) and sends alerts back; the handbook holds 40+ decisions and 14 playbooks](https://raw.githubusercontent.com/ssaav5-ai-labs/.github/main/profile/layers.svg)
 
 ## Start here
 
