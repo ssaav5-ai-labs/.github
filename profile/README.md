@@ -2,7 +2,7 @@
 
 **An AI-native platform engineering lab, production-inspired: AI agents operate Kubernetes behind human approval gates, measured like a service.**
 
-I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engineering productivity. This organisation is where I build and test the operating model I believe platform teams are moving to: a GitOps-managed Kubernetes platform, where AI agents investigate, report and fix under the same guardrails as engineers, and every decision is written down.
+I'm Shawn Saavedra. I've spent two decades leading platform, SRE and operations teams. This lab is where I take that from leading teams of people to leading teams of **people and AI agents**, and where I do the AI architecture and implementation myself: what each agent owns, what it may touch, how it's measured and how it gets better, using the same management practices I use with engineers.
 
 [**Read the handbook site →**](https://ssaav5-ai-labs.github.io/handbook/) &nbsp;·&nbsp; [Decision log](https://ssaav5-ai-labs.github.io/handbook/decisions/) &nbsp;·&nbsp; [Chaos game day report](https://ssaav5-ai-labs.github.io/handbook/domains/ai-stack/report-chaos-game-day-1/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/shawn-saavedra-keers-139273/)
 
@@ -19,6 +19,18 @@ I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engin
 | **40+ architecture decisions and 14 playbooks**, each with context, options and trade-offs, written so an AI agent can rebuild the lab from them. | [Decision log](https://github.com/ssaav5-ai-labs/handbook/tree/main/docs/decisions) |
 
 > **About these numbers:** results come from a small, controlled, production-inspired Kubernetes lab. The evaluation deliberately includes failed runs, harness limitations and safety-gate failures. They are not production reliability metrics.
+
+## Leading people and AI agents
+
+| Leadership practice | How the agents are led here | Decision |
+|---|---|---|
+| **Team design: one owner per function** | Five agent teams (platform, SRE, engineering productivity, security, FinOps), with Hermes as the service desk; being built in waves | [ADR-0045](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0045-run-the-lab-as-agent-teams-by-function.md) |
+| **Clear role and access** | Agents read freely through read-only tools; every write goes through a gated path | [ADR-0029](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0029-agent-writes-only-through-an-approval-gated-mcp-server.md) |
+| **Delegation with limits** | A few reversible fixes run unattended, behind rate limits and a breaker that pages a human | [ADR-0040](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0040-guarded-auto-remediation-with-circuit-breaker.md) |
+| **Performance reviews** | Scored chaos game days, graded by a judge the agents can't see | [ADR-0041](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0041-chaos-game-days-score-and-improve-agents.md) |
+| **Coaching and growth** | Agents improve their own skills through gated PRs; humans approve only security-boundary changes | [ADR-0044](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0044-skills-learn-through-gated-prs-with-slack-hitl.md) |
+| **Change management** | People and agents use the same reviewed pull-request path | [ADR-0038](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0038-claude-coordinates-changes-gitops-only-write-path.md) |
+| **Continuous improvement** | A 0-5 maturity scale per function, weekly KPIs and DMAIC when one slips; being built | [ADR-0045](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0045-run-the-lab-as-agent-teams-by-function.md) |
 
 ## How the layers fit
 
