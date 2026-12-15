@@ -8,6 +8,8 @@ I'm Shawn Saavedra, an engineering leader in platform engineering, SRE and engin
 
 ## In 30 seconds
 
+[![Animated timeline: a config drift is detected, diagnosed, fixed and verified 13 minutes 15 seconds after the fault, with nobody watching](https://raw.githubusercontent.com/ssaav5-ai-labs/.github/main/profile/incident-flow.svg)](https://github.com/ssaav5-ai-labs/homelab-agents#how-an-incident-runs)
+
 | | Evidence |
 |---|---|
 | **3 incidents fixed with nobody watching.** In a scored chaos game day the agents found, fixed and verified a config drift and two stuck pods on their own. | [Game day 1 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-1.md) |
