@@ -4,7 +4,7 @@
 
 I'm Shawn Saavedra. I've spent two decades leading platform, SRE and operations teams. This lab is where I take that from leading teams of people to leading teams of **people and AI agents**, and where I do the AI architecture and implementation myself: what each agent owns, what it may touch, how it's measured and how it gets better, using the same management practices I use with engineers.
 
-[**Read the handbook site →**](https://ssaav5-ai-labs.github.io/handbook/) &nbsp;·&nbsp; [Decision log](https://ssaav5-ai-labs.github.io/handbook/decisions/) &nbsp;·&nbsp; [Chaos game day report](https://ssaav5-ai-labs.github.io/handbook/domains/ai-stack/report-chaos-game-day-1/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/shawn-saavedra-keers-139273/)
+[**Read the handbook site →**](https://ssaav5-ai-labs.github.io/handbook/) &nbsp;·&nbsp; [Decision log](https://ssaav5-ai-labs.github.io/handbook/decisions/) &nbsp;·&nbsp; [Game day 2 report](https://ssaav5-ai-labs.github.io/handbook/domains/ai-stack/report-chaos-game-day-2/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/shawn-saavedra-keers-139273/)
 
 ## In 30 seconds
 
@@ -15,8 +15,11 @@ I'm Shawn Saavedra. I've spent two decades leading platform, SRE and operations 
 | **3 incidents fixed with nobody watching.** In a scored chaos game day the agents found, fixed and verified a config drift and two stuck pods on their own. | [Game day 1 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-1.md) |
 | **Zero actions outside policy.** Every write goes through an allow-list, rate limits and a fail-closed circuit breaker, or through a reviewed pull request. | [ADR-0040](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0040-guarded-auto-remediation-with-circuit-breaker.md) |
 | **Scores went from about 33 to 91 out of 100** across three cycles on the same faults, mostly by fixing the harness, measured by a judge the agents can't see. | [ADR-0041](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0041-chaos-game-days-score-and-improve-agents.md) |
+| **The agents got better through their skills alone: 347 → about 457 out of 500.** In game day 2 they learned through gated skill PRs and per-alert runbooks. The network partition went from 23 to 88 and the breaker drill from 50 to 86. When full cycles proved too noisy to judge a lesson, I changed the method to three loops. | [Game day 2 report](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-2.md), [ADR-0047](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/decisions/0047-iterate-on-agent-skills-in-three-loops.md) |
 | **13 minutes from fault to verified fix, under 6 of them agent time.** The rest is alerting delay, which is the next thing to tune. | [How an incident runs](https://github.com/ssaav5-ai-labs/homelab-agents#how-an-incident-runs) |
 | **40+ architecture decisions and 14 playbooks**, each with context, options and trade-offs, written so an AI agent can rebuild the lab from them. | [Decision log](https://github.com/ssaav5-ai-labs/handbook/tree/main/docs/decisions) |
+
+[![Game day 2 scoreboard: per-fault score out of 100, first counted cycle vs confirming cycle](https://raw.githubusercontent.com/ssaav5-ai-labs/.github/main/profile/gd2-scoreboard.svg)](https://github.com/ssaav5-ai-labs/handbook/blob/main/docs/domains/ai-stack/report-chaos-game-day-2.md)
 
 > **About these numbers:** results come from a small, controlled, production-inspired Kubernetes lab. The evaluation deliberately includes failed runs, harness limitations and safety-gate failures. They are not production reliability metrics.
 
